@@ -9,6 +9,11 @@ import (
 // ErrEmpty is returned when Add is called with an empty string.
 var ErrEmpty = errors.New("strset: empty string")
 
+// ErrTooLong is returned when a member exceeds the allowed length.
+var ErrTooLong = errors.New("strset: name too long")
+
+const maxMemberLen = 64
+
 // Set is a concurrent string set.
 type Set struct {
 	mu   sync.Mutex
@@ -24,6 +29,9 @@ func New() *Set {
 func (s *Set) Add(v string) error {
 	if v == "" {
 		return ErrEmpty
+	}
+	if len(v) > maxMemberLen {
+		return ErrTooLong
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
