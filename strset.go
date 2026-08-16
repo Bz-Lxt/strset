@@ -2,6 +2,7 @@ package strset
 
 import (
 	"errors"
+	"fmt"
 	"sort"
 	"sync"
 )
@@ -31,7 +32,7 @@ func (s *Set) Add(v string) error {
 		return ErrEmpty
 	}
 	if len(v) > maxMemberLen {
-		return ErrTooLong
+		return fmt.Errorf("strset: oversized name: %s", ErrTooLong)
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
