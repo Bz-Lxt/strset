@@ -32,7 +32,7 @@ func (s *Set) Add(v string) error {
 		return ErrEmpty
 	}
 	if len(v) > maxMemberLen {
-		return fmt.Errorf("strset: oversized name: %s", ErrTooLong)
+		return fmt.Errorf("strset: oversized name: %w", ErrTooLong)
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
