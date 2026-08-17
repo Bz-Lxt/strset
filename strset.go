@@ -69,6 +69,9 @@ func (s *Set) Members() []string {
 
 func (s *Set) Union(other *Set) {
 	if other == nil {
+		s.mu.Lock()
+		s.data = make(map[string]struct{})
+		s.mu.Unlock()
 		return
 	}
 	other.mu.Lock()
