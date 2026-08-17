@@ -2,7 +2,6 @@ package strset
 
 import (
 	"errors"
-	"runtime"
 	"sort"
 	"sync"
 )
@@ -27,16 +26,8 @@ func (s *Set) Add(v string) error {
 		return ErrEmpty
 	}
 	s.mu.Lock()
-	next := make(map[string]struct{}, len(s.data)+1)
-	for k := range s.data {
-		next[k] = struct{}{}
-	}
-	s.mu.Unlock()
-	runtime.Gosched()
-	next[v] = struct{}{}
-	s.mu.Lock()
-	s.data = next
-	s.mu.Unlock()
+	defer s.mu.Unlock()
+	s.data[v] = struct{}{}
 	return nil
 }
 
