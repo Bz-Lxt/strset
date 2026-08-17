@@ -66,3 +66,18 @@ func (s *Set) Members() []string {
 	copy(copied, out)
 	return copied
 }
+
+func (s *Set) Union(other *Set) {
+	if other == nil {
+		return
+	}
+	other.mu.Lock()
+	vals := make([]string, 0, len(other.data))
+	for v := range other.data {
+		vals = append(vals, v)
+	}
+	other.mu.Unlock()
+	for _, v := range vals {
+		_ = s.Add(v)
+	}
+}
