@@ -26,8 +26,17 @@ func (s *Set) Add(v string) error {
 	if v == "" {
 		return ErrEmpty
 	}
+	s.mu.Lock()
+	next := make(map[string]struct{}, len(s.data)+1)
+	for k := range s.data {
+		next[k] = struct{}{}
+	}
+	s.mu.Unlock()
 	runtime.Gosched()
-	s.data[v] = struct{}{}
+	next[v] = struct{}{}
+	s.mu.Lock()
+	s.data = next
+	s.mu.Unlock()
 	return nil
 }
 
