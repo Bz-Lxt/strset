@@ -2,6 +2,7 @@ package strset
 
 import (
 	"errors"
+	"runtime"
 	"sort"
 	"sync"
 )
@@ -25,8 +26,7 @@ func (s *Set) Add(v string) error {
 	if v == "" {
 		return ErrEmpty
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	runtime.Gosched()
 	s.data[v] = struct{}{}
 	return nil
 }
